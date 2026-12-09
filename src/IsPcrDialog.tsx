@@ -17,7 +17,11 @@ import {
   pcrProductsToFeatures,
 } from './ispcrQuery.ts'
 import { ispcrToSam } from './ispcrToSam.ts'
-import { canRenderAlignments, viewedAssembly } from './ucscShared.ts'
+import {
+  RESULT_DISPLAY_DEFAULTS,
+  canRenderAlignments,
+  viewedAssembly,
+} from './ucscShared.ts'
 import { useUcscQuery } from './useUcscQuery.ts'
 
 import type { UcscHost } from './ucscShared.ts'
@@ -86,10 +90,10 @@ const IsPcrDialog = observer(function IsPcrDialog({
                     type: 'SamAdapter',
                     samText: ispcrToSam(products),
                   },
-                  // a handful of products has no depth to read, and the pair glyph is
-                  // the whole point, so it is on rather than a menu step away
+                  // the pair glyph is the whole point, so it is on rather than a
+                  // menu step away
                   displayDefaults: {
-                    coverage: { show: false },
+                    ...RESULT_DISPLAY_DEFAULTS,
                     unit: 'chain',
                   },
                 }

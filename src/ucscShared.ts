@@ -103,6 +103,15 @@ export function resolveUcscDb(session: UcscHost, name: string) {
   return ucscDbStamp(session, name) || assemblyToUcscDb(name)
 }
 
+// A handful of hits or products has no depth to read, so the coverage band
+// would be 45 pixels saying "1" over each; the hits themselves are the answer.
+// With no band to mark where they landed, the reads draw taller than a
+// sequencing pileup's 7 pixels, or a hit is a faint line at page width.
+export const RESULT_DISPLAY_DEFAULTS = {
+  coverage: { show: false },
+  pileup: { mark: { height: 16 } },
+}
+
 /**
  * Whether this host can draw a hit as an alignment rather than as plain blocks.
  *
